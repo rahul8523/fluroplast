@@ -1,0 +1,130 @@
+.section {
+    font-kerning: normal;
+    text-rendering: geometricPrecision;
+    --content-offset: 0px;
+    background: #0d0d16 url('/images/experience-folds.svg') no-repeat;
+    background-position: calc(50% + var(--content-offset)) center;
+    background-size: max(100%, min(195vw, 1920px)) max(100%, 768px);
+}
+
+.content {
+    container-type: inline-size;
+    padding-block: clamp(56px, 11vw - 66px, 104px) clamp(48px, 7vw - 33px, 76px);
+}
+
+@media (min-width: 1024px) {
+    .section {
+        --content-offset: clamp(0px, 90px - 5.5vw, 27px);
+    }
+    .content {
+        position: relative;
+        left: var(--content-offset);
+    }
+}
+
+
+/* Keep the headline and the milestone on the same 930px design scale. */
+
+.intro {
+    margin-left: 14.9%;
+}
+
+
+/* Only the Bold face is bundled. Trim the edges of the lighter copy
+   against the dark background without changing its line breaks. */
+
+.intro h2,
+.intro p,
+.milestone p {
+    font-weight: 400;
+    mix-blend-mode: lighten;
+}
+
+.intro h2 {
+    font-size: 4.46cqw;
+    line-height: 3.87cqw;
+    font-weight: 300;
+    letter-spacing: -.069em;
+    word-spacing: .037em;
+    margin-left: -.075em;
+}
+
+.intro p {
+    margin-top: 2.58cqw;
+    font-size: max(15px, 1.89cqw);
+    line-height: 1.225;
+    letter-spacing: -.042em;
+    color: #ddd;
+}
+
+.milestone {
+    margin-top: 1.6cqw;
+    grid-template-columns: 53% 44%;
+    column-gap: 3%;
+    row-gap: 1.4cqw;
+}
+
+.milestone p {
+    text-align: right;
+    font-size: 4.3cqw;
+    line-height: 1.02;
+    letter-spacing: -.085em;
+    word-spacing: .025em;
+    white-space: nowrap;
+    transform: translate(-.025em, -.035em);
+}
+
+.closingLine {
+    letter-spacing: -.075em;
+}
+
+.counter {
+    width: 43cqw;
+    font-size: 250px;
+    font-weight: 700;
+    fill: #43a4b5;
+}
+
+.years {
+    grid-column: 1 / -1;
+    width: 69.9%;
+    margin-left: 16%;
+    fill: #ddd;
+}
+
+@media (max-width: 639px) {
+    .intro {
+        margin-left: 0;
+        text-align: center;
+    }
+    .intro h2 {
+        margin-left: 0;
+        font-size: clamp(22px, 6.6vw, 32px);
+        line-height: 1.05;
+        text-wrap: balance;
+    }
+    .intro p {
+        margin: 20px auto 0;
+        max-width: 28em;
+        line-height: 1.4;
+        text-wrap: balance;
+    }
+    .milestone {
+        margin-top: 32px;
+        grid-template-columns: 100%;
+        row-gap: 3cqw;
+        justify-items: center;
+    }
+    .milestone p {
+        text-align: center;
+        font-size: min(7.5cqw, 32px);
+        transform: none;
+    }
+    .counter {
+        width: 60%;
+    }
+    .years {
+        width: 96%;
+        margin-left: 0;
+    }
+}

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-358 -41 1920 768" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#0d0d17"/>
+      <stop offset=".1" stop-color="#0e1031"/>
+      <stop offset=".19" stop-color="#141457"/>
+      <stop offset=".32" stop-color="#0b3658"/>
+      <stop offset=".55" stop-color="#0a4556"/>
+      <stop offset=".68" stop-color="#21535a"/>
+      <stop offset=".73" stop-color="#385a5d"/>
+      <stop offset=".76" stop-color="#101451"/>
+      <stop offset=".80" stop-color="#0d0d1a"/>
+      <stop offset="1" stop-color="#0d0d16"/>
+    </linearGradient>
+    <linearGradient id="falloff" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#0d0d16" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#10144b" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#0d0d16" stop-opacity=".77"/>
+    </linearGradient>
+    <linearGradient id="shadow" gradientUnits="userSpaceOnUse" x1="43" y1="0" x2="-15" y2="4.55">
+      <stop stop-color="#0b0b16" stop-opacity="0"/>
+      <stop offset=".56" stop-color="#0b0b16" stop-opacity="0"/>
+      <stop offset=".72" stop-color="#121558" stop-opacity=".68"/>
+      <stop offset=".96" stop-color="#0c0c18" stop-opacity=".79"/>
+      <stop offset="1" stop-color="#0d0d16"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#090915"/>
+      <stop offset=".085" stop-color="#090915" stop-opacity=".46"/>
+      <stop offset=".23" stop-color="#0a0a18" stop-opacity="0"/>
+      <stop offset=".92" stop-color="#0a0a18" stop-opacity="0"/>
+      <stop offset="1" stop-color="#050614" stop-opacity=".18"/>
+    </linearGradient>
+    <pattern id="fold" width="51.65" height="768" patternUnits="userSpaceOnUse">
+      <rect width="52" height="768" fill="url(#shadow)"/>
+      <rect width="52" height="768" fill="url(#edge)"/>
+    </pattern>
+    <radialGradient id="blue">
+      <stop stop-color="#123366"/>
+      <stop offset=".55" stop-color="#111754"/>
+      <stop offset="1" stop-color="#111454" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade">
+      <stop stop-color="#0d0d16"/>
+      <stop offset=".19" stop-color="#0d0d16"/>
+      <stop offset=".33" stop-color="#0d0d16" stop-opacity="0"/>
+      <stop offset=".87" stop-color="#0d0d16" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0d0d16" stop-opacity=".99"/>
+    </linearGradient>
+  </defs>
+  <rect x="-358" y="-41" width="1920" height="768" fill="#0d0d16"/>
+  <g transform="translate(139 -41)">
+    <rect width="723" height="768" fill="url(#ribbon)"/>
+    <rect x="723" width="723" height="768" fill="url(#ribbon)"/>
+    <rect width="1446" height="768" fill="url(#falloff)"/>
+    <ellipse cx="850" cy="393" rx="263" ry="580" fill="url(#blue)"/>
+    <ellipse cx="181" cy="399" rx="124" ry="480" fill="url(#blue)" opacity=".79"/>
+    <rect width="1446" height="768" fill="url(#fold)"/>
+  </g>
+  <rect x="-358" y="-41" width="1920" height="768" fill="url(#fade)"/>
+</svg>
