@@ -71,7 +71,7 @@ export function ProductRange() {
             <p className="flex items-center gap-2 font-medium text-[12px] font-medium uppercase tracking-[.18em] text-[#0879bd]">
               01 <span className="h-[2px] w-8 bg-[#0879bd]" /> Product range
             </p>
-            <h2 className="mt-6 max-w-[440px] text-[clamp(3.1rem,4.5vw,3.7rem)] font-black leading-[.86] tracking-[-.07em]">
+            <h2 className="mt-6 max-w-[440px] text-[33px] font-black leading-[.86] tracking-[-.07em] sm:text-[clamp(3.1rem,4.5vw,3.7rem)]">
               {" "}
               MATERIAL
               <br />

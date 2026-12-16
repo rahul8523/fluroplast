@@ -40,7 +40,7 @@ export function FacilitySection() {
         </div>
 
         <div className="mt-8 grid gap-8 lg:mt-9 lg:grid-cols-[1.35fr_.9fr] lg:items-start lg:gap-20">
-          <h2 className="max-w-[650px] text-[clamp(3rem,5.25vw,4.55rem)] font-black uppercase leading-[.9] tracking-[-.075em]">
+          <h2 className="max-w-[650px] text-[33px] font-black uppercase leading-[.9] tracking-[-.075em] sm:text-[clamp(3rem,5.25vw,4.55rem)]">
             Two plants,
             <br />
             one standard
@@ -53,7 +53,7 @@ export function FacilitySection() {
         <div className="mt-12 grid border border-[#d9dde0] sm:mt-14 lg:mt-12 lg:grid-cols-2">
           {facilities.map((facility) => (
             <article key={facility.name} className="min-w-0 border-b border-[#d9dde0] last:border-b-0 lg:border-b-0 lg:border-r lg:last:border-r-0">
-              <div className="relative aspect-[1.78] overflow-hidden">
+              <div className="relative aspect-[1.78] w-full overflow-hidden">
                 <Image
                   src={facility.image}
                   alt={`${facility.name} manufacturing facility`}
@@ -61,7 +61,7 @@ export function FacilitySection() {
                   sizes="(max-width: 1023px) 100vw, 620px"
                   className="object-cover"
                 />
-                <div className={`absolute inset-x-0 bottom-0 grid min-h-[76px] items-center gap-4 px-7 text-white sm:grid-cols-[1fr_auto] sm:px-8 ${facility.tone}`}>
+                <div className={`absolute inset-x-0 bottom-0 grid min-h-[76px] grid-cols-1 items-end gap-1 px-6 py-3 text-white sm:grid-cols-[1fr_auto] sm:items-center sm:gap-4 sm:px-8 sm:py-0 ${facility.tone}`}>
                   <div>
                     <p className="font-mono text-[11px] tracking-[.13em]">{facility.label}</p>
                     <h3 className="mt-1 text-[19px] font-medium uppercase tracking-[-.04em] sm:text-[21px]">{facility.name}</h3>

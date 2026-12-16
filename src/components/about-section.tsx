@@ -32,7 +32,7 @@ export function AboutSection() {
         </div>
 
         <div className="mt-8 grid gap-8 lg:mt-9 lg:grid-cols-[1.35fr_.9fr] lg:items-start lg:gap-20">
-          <h2 className="max-w-[700px] text-[clamp(3rem,5.25vw,4.55rem)] font-black uppercase leading-[.9] tracking-[-.075em]">
+          <h2 className="max-w-[700px] text-[33px] font-black uppercase leading-[.9] tracking-[-.075em] sm:text-[clamp(3rem,5.25vw,4.55rem)]">
             We make polymers
             <br />
             behave predictably

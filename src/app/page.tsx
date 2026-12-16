@@ -24,7 +24,7 @@ export default function Home() {
           <div className="grid w-full items-end gap-14 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-24">
             <div>
               <p className="mb-7 flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[.25em] text-cyan sm:text-xs"><span className="h-px w-8 bg-cyan" /> Fluoropolymer engineering since 1996</p>
-              <h1 className="max-w-[790px] text-[clamp(3.65rem,8vw,7.2rem)] font-black leading-[.84] tracking-[-.075em] text-white">Precision<br />in every micron</h1>
+              <h1 className="max-w-[790px] text-[33px] font-black leading-[.84] tracking-[-.075em] text-white sm:text-[clamp(3.65rem,8vw,7.2rem)]">Precision<br />in every micron</h1>
               <p className="mt-9 max-w-[520px] text-sm font-normal leading-relaxed text-white/80 sm:text-base">High-performance PTFE, fluoropolymer and ESD components engineered for the world&apos;s most demanding process environments.</p>
               <div className="mt-9 flex flex-wrap gap-3"><a href="#products" className="flex h-10 w-[213px] items-center justify-center bg-[#0579c1] px-4 text-[11px] font-normal uppercase tracking-[.08em] transition hover:bg-cyan">Explore product range</a><a href="#manufacturing" className="flex h-10 w-[179px] items-center justify-center border border-white/35 px-4 text-[11px] font-normal uppercase tracking-[.08em] transition hover:border-white hover:bg-white/10">Inside our plants</a></div>
             </div>

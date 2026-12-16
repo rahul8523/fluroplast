@@ -163,15 +163,15 @@ export function SiteFooter() {
           </form>
         </div>
 
-        <div className="mt-14 border-t border-white/20 pt-10 text-center sm:mt-16 sm:pt-11">
+        <div className="mt-14 border-t border-white/20 pt-10 text-left sm:mt-16 sm:pt-11 sm:text-center">
           <Image
             src="/logo/logo.png"
             alt="Fluoroplast Solutions"
             width={315}
             height={76}
-            className="mx-auto h-auto w-[245px] sm:w-[305px]"
+            className="mx-0 h-auto w-[245px] sm:mx-auto sm:w-[305px]"
           />
-            <p className="mx-auto mt-10 text-[14px] font-normal leading-relaxed text-white/85">
+            <p className="mx-0 mt-10 text-[14px] font-normal leading-relaxed text-white/85 sm:mx-auto">
             Advanced fluoropolymer solutions engineered for reliability,
             precision, and long-term industrial use &mdash; manufactured in
             India &amp; Vietnam.

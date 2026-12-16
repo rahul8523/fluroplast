@@ -117,7 +117,7 @@ export function IndustriesSection() {
           <span>Industries served</span>
         </div>
 
-        <h2 className="mt-8 text-[clamp(2.4rem,4.5vw,4.4rem)] font-black uppercase leading-[.92] tracking-[-.075em]">
+        <h2 className="mt-8 text-[33px] font-black uppercase leading-[.92] tracking-[-.075em] sm:text-[clamp(2.4rem,4.5vw,4.4rem)]">
           Where our parts go to work
         </h2>
 

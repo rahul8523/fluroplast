@@ -49,7 +49,7 @@ export function TechnicalSection() {
         </div>
 
         <div className="mt-8 grid gap-8 lg:mt-9 lg:grid-cols-[1.35fr_.9fr] lg:items-start lg:gap-20">
-          <h2 className="max-w-[560px] text-[clamp(2.75rem,4.2vw,3.8rem)] font-black uppercase leading-[.9] tracking-[-.075em]">
+          <h2 className="max-w-[560px] text-[33px] font-black uppercase leading-[.9] tracking-[-.075em] sm:text-[clamp(2.75rem,4.2vw,3.8rem)]">
             Proof before
             <br />
             dispatch
