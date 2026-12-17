@@ -1,22 +1,37 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import Image from "next/image";
 
 const links = ["Products", "About", "Manufacturing", "Technical Centre", "Global"];
 
+function getNavHref(link: string) {
+  if (link === "Manufacturing") return "/manufacturing";
+  if (link === "Technical Centre") return "/technical-centre";
+  return `#${link.toLowerCase().replaceAll(" ", "-")}`;
+}
+
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 12);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <>
-      <header className="absolute inset-x-0 top-0 z-30 border-b border-white/10 bg-slate-950/10 px-5 py-4 backdrop-blur-[2px] sm:px-10 lg:px-0">
+      <header className={`fixed inset-x-0 top-0 z-30 border-b border-white/10 px-5 py-4 backdrop-blur-[2px] transition-colors duration-300 sm:px-10 lg:px-0 ${scrolled ? "bg-[#111]/95" : "bg-slate-950/10"}`}>
         <div className="mx-auto flex max-w-[1105px] items-center justify-between">
-          <a href="#top" className="flex items-center gap-3" aria-label="Fluoroplast Solutions home">
+          <a href="/" className="flex items-center gap-3" aria-label="Fluoroplast Solutions home">
             <Image src="/logo/logo.png" alt="Fluoroplast Solutions" width={339} height={62} priority className="h-auto w-[190px] sm:w-[255px]" />
           </a>
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary navigation">
-            {links.map((link) => <a key={link} href={`#${link.toLowerCase().replaceAll(" ", "-")}`} className="text-[11px] font-semibold uppercase tracking-[.14em] text-white/90 transition hover:text-cyan">{link}</a>)}
+            {links.map((link) => <a key={link} href={getNavHref(link)} className="text-[11px] font-semibold uppercase tracking-[.14em] text-white/90 transition hover:text-cyan">{link}</a>)}
           </nav>
           <a href="#quote" className="hidden h-9 w-[156px] items-center justify-center border border-white/60 text-[11px] font-semibold uppercase tracking-[.12em] transition hover:border-cyan hover:bg-cyan/20 sm:flex">Request a quote</a>
           <button type="button" onClick={() => setOpen(true)} className="rounded border border-white/30 p-2 lg:hidden" aria-label="Open menu"><Bars3Icon className="h-6 w-6" /></button>
@@ -25,7 +40,7 @@ export function SiteHeader() {
       <div className={`fixed inset-0 z-50 bg-black/60 transition-opacity duration-300 lg:hidden ${open ? "visible opacity-100" : "pointer-events-none invisible opacity-0"}`} onClick={() => setOpen(false)} aria-hidden="true" />
       <aside className={`fixed bottom-0 left-0 top-0 z-[60] w-[min(85vw,360px)] bg-[#071521] px-7 py-6 shadow-2xl transition-transform duration-300 ease-out lg:hidden ${open ? "translate-x-0" : "-translate-x-full"}`} aria-label="Mobile navigation">
         <div className="flex items-center justify-between border-b border-white/10 pb-6"><span className="text-sm font-bold tracking-wide">FLUOROPLAST<span className="text-cyan">.</span></span><button onClick={() => setOpen(false)} aria-label="Close menu"><XMarkIcon className="h-7 w-7 text-white/70" /></button></div>
-        <nav className="mt-10 flex flex-col gap-7">{links.map((link) => <a onClick={() => setOpen(false)} key={link} href={`#${link.toLowerCase().replaceAll(" ", "-")}`} className="text-sm font-semibold uppercase tracking-[.18em] text-white/90">{link}</a>)}</nav>
+        <nav className="mt-10 flex flex-col gap-7">{links.map((link) => <a onClick={() => setOpen(false)} key={link} href={getNavHref(link)} className="text-sm font-semibold uppercase tracking-[.18em] text-white/90">{link}</a>)}</nav>
         <a href="#quote" onClick={() => setOpen(false)} className="mt-12 block border border-cyan px-5 py-4 text-center text-xs font-semibold uppercase tracking-widest text-cyan">Request a quote</a>
       </aside>
     </>

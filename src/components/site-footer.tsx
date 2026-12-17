@@ -58,6 +58,19 @@ function CountryFlag({ country }: { country: Country }) {
   );
 }
 
+type ContactIconName = "location" | "email" | "phone" | "clock";
+
+function ContactIcon({ name }: { name: ContactIconName }) {
+  const paths = {
+    location: <><path d="M12 21s7-6.1 7-12A7 7 0 1 0 5 9c0 5.9 7 12 7 12Z" /><circle cx="12" cy="9" r="2.2" /></>,
+    email: <><rect x="3.5" y="5.5" width="17" height="13" rx="1.5" /><path d="m4 7 8 6 8-6" /></>,
+    phone: <path d="M7.1 4.5 9.7 4l2 4.6-1.8 1.5a15.8 15.8 0 0 0 4 4l1.5-1.8 4.6 2-.5 2.6a2 2 0 0 1-2.3 1.6C10.4 17.4 6.6 13.6 5.5 6.8a2 2 0 0 1 1.6-2.3Z" />,
+    clock: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3.5 2" /></>,
+  };
+
+  return <svg viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 shrink-0 text-white/55" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
+}
+
 function SocialIcon({ label, name }: { label: string; name: SocialName }) {
   return (
     <a
@@ -132,7 +145,8 @@ function SocialGlyph({ name }: { name: SocialName }) {
 
 export function SiteFooter() {
   return (
-    <footer className="bg-[#111] text-[#eef2f3]">
+    <>
+      <footer className="bg-[#111] text-[#eef2f3]">
       <div className="mx-auto max-w-[1155px] px-5 pt-14 sm:px-10 sm:py-16 lg:px-0">
         <div className="grid gap-7 md:grid-cols-[.8fr_1.2fr] md:items-center md:gap-16">
           <div>
@@ -184,20 +198,21 @@ export function SiteFooter() {
               <CountryFlag country="india" />
               Fluoroplast Solutions Pvt. Ltd.
             </p>
-            <p className="max-w-[270px] pt-1 leading-relaxed">(Unit 3), Plot No &ndash; D56, Phase 6, Udyog Vihar, Sector 37, Gurugram &ndash; 122001</p>
-            <a className="block transition hover:text-cyan" href="mailto:narayan@fluoroplast.in">narayan@fluoroplast.in</a>
-            <a className="block transition hover:text-cyan" href="mailto:info@fluoroplastsolutions.in">info@fluoroplastsolutions.in</a>
-            <a className="block transition hover:text-cyan" href="tel:+919953289335">+91 9953289335</a>
+            <p className="flex max-w-[270px] gap-2 pt-1 leading-relaxed"><ContactIcon name="location" /><span>(Unit 3), Plot No &ndash; D56, Phase 6, Udyog Vihar, Sector 37, Gurugram &ndash; 122001</span></p>
+            <p className="flex items-center gap-2"><CountryFlag country="vietnam" /><span>Hanoi, Vietnam</span></p>
+            <a className="flex items-center gap-2 transition hover:text-cyan" href="mailto:narayan@fluoroplast.in"><ContactIcon name="email" /><span>narayan@fluoroplast.in</span></a>
+            <a className="flex items-center gap-2 transition hover:text-cyan" href="mailto:info@fluoroplastsolutions.in"><ContactIcon name="email" /><span>info@fluoroplastsolutions.in</span></a>
+            <a className="flex items-center gap-2 transition hover:text-cyan" href="https://wa.me/919953289335" target="_blank" rel="noreferrer"><ContactIcon name="phone" /><span>+91 9953289335</span></a>
           </div>
           <FooterLinks links={productLinks} />
           <FooterLinks links={companyLinks} />
           <div className="space-y-2">
             <p className="text-white font-normal text-base">Official Info</p>
-            <p className="max-w-[250px] leading-relaxed">Fluoroplast Solutions Pvt. Ltd., (Unit 3), Plot No &ndash; D56, Phase 6, Udyog Vihar, Sector 37, Gurugram &ndash; 122001</p>
-            <a className="block transition hover:text-cyan" href="mailto:narayan@fluoroplast.in">narayan@fluoroplast.in</a>
-            <a className="block transition hover:text-cyan" href="mailto:info@fluoroplastsolutions.in">info@fluoroplastsolutions.in</a>
-            <a className="block transition hover:text-cyan" href="tel:+919953289335">+91 9953289335</a>
-            <p>Mon&ndash;Sat &middot; 9:30 AM &ndash; 6:30 PM IST</p>
+            <p className="flex max-w-[250px] gap-2 leading-relaxed"><ContactIcon name="location" /><span>Fluoroplast Solutions Pvt. Ltd., (Unit 3), Plot No &ndash; D56, Phase 6, Udyog Vihar, Sector 37, Gurugram &ndash; 122001</span></p>
+            <a className="flex items-center gap-2 transition hover:text-cyan" href="mailto:narayan@fluoroplast.in"><ContactIcon name="email" /><span>narayan@fluoroplast.in</span></a>
+            <a className="flex items-center gap-2 transition hover:text-cyan" href="mailto:info@fluoroplastsolutions.in"><ContactIcon name="email" /><span>info@fluoroplastsolutions.in</span></a>
+            <a className="flex items-center gap-2 transition hover:text-cyan" href="https://wa.me/919953289335" target="_blank" rel="noreferrer"><ContactIcon name="phone" /><span>+91 9953289335</span></a>
+            <p className="flex items-center gap-2"><ContactIcon name="clock" /><span>Mon&ndash;Sat &middot; 9:30 AM &ndash; 6:30 PM IST</span></p>
           </div>
         </div>
 
@@ -212,7 +227,17 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-    </footer>
+      </footer>
+      <a
+        href="https://wa.me/919953289335"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Chat with Fluoroplast Solutions on WhatsApp"
+        className="fixed bottom-5 right-5 z-50 block h-14 w-14 overflow-hidden rounded-full shadow-lg ring-1 ring-black/10 transition-transform hover:scale-105 sm:bottom-6 sm:right-6"
+      >
+        <Image src="/images/whatsapp.svg" alt="WhatsApp" width={56} height={56} className="h-full w-full object-contain" />
+      </a>
+    </>
   );
 }
 
@@ -222,7 +247,7 @@ function FooterLinks({ links }: { links: string[] }) {
       {links.map((link, index) => (
         <a
           key={link}
-          href={`#${link.toLowerCase().replaceAll(" ", "-")}`}
+          href={link === "Manufacturing" ? "/manufacturing" : link === "Technical Centre" ? "/technical-centre" : `#${link.toLowerCase().replaceAll(" ", "-")}`}
           className={
             index === 0
               ? "block text-white text-base font-normal"

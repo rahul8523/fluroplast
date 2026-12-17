@@ -1,5 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { EquipmentProcess } from "@/components/equipment-process";
+import { EsdCatalog } from "@/components/esd-catalog";
+import { CertificationsCompliance } from "@/components/certifications-compliance";
+import { EngineeringSupport } from "@/components/engineering-support";
+import { ResponsibilitySection } from "@/components/responsibility-section";
+import { GlobalSupplyNetwork } from "@/components/global-supply-network";
+import { ManufacturingCta } from "@/components/manufacturing-cta";
+import { ManufacturingCapabilities } from "@/components/manufacturing-capabilities";
+import { ProductionCapacity } from "@/components/production-capacity";
+import { ManufacturingProcess } from "@/components/manufacturing-process";
+import { QualityAssurance } from "@/components/quality-assurance";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
@@ -117,7 +128,7 @@ export default function ManufacturingPage() {
           </div>
 
           <div className="mt-6 grid gap-8 border-b border-[#dfe4e8] pb-10 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-24 lg:pb-11">
-            <h2 className="max-w-[500px] text-[33px] font-black uppercase leading-[.9] tracking-[-.075em] lg:text-[42px] xl:text-[46px]">
+            <h2 className="max-w-[500px] text-[33px] font-black uppercase leading-[.9] tracking-[-.075em] lg:text-[2.8rem]">
               Built for scale.<br />
               Engineered for<br />
               consistency.
@@ -153,7 +164,7 @@ export default function ManufacturingPage() {
                 <span className="h-px w-7 bg-[#0f6cad]" />
                 <span>India manufacturing HQ</span>
               </div>
-              <h2 className="mt-6 max-w-[580px] text-[33px] font-black uppercase leading-[.9] tracking-[-.075em] sm:text-[clamp(2.8rem,4.7vw,4.2rem)]">
+              <h2 className="mt-6 max-w-[580px] text-[33px] font-black uppercase leading-[.9] tracking-[-.075em] sm:text-[clamp(2.8rem,4.7vw,4.2rem)] lg:text-[2.8rem]">
                 The engine of our global supply.
               </h2>
             </div>
@@ -227,7 +238,7 @@ export default function ManufacturingPage() {
                 <span className="h-px w-7 bg-[#0f6cad]" />
                 <span>02 / Vietnam manufacturing hub</span>
               </div>
-              <h2 className="mt-6 max-w-[570px] text-[33px] font-black uppercase leading-[.9] tracking-[-.075em] sm:text-[clamp(2.8rem,4.7vw,4.2rem)]">
+              <h2 className="mt-6 max-w-[570px] text-[33px] font-black uppercase leading-[.9] tracking-[-.075em] sm:text-[clamp(2.8rem,4.7vw,4.2rem)] lg:text-[2.8rem]">
                 Asia-Pacific at your doorstep.
               </h2>
             </div>
@@ -293,12 +304,27 @@ export default function ManufacturingPage() {
         </div>
       </section>
 
-      <section id="quote" className="bg-white px-5 py-16 text-[#111820] sm:px-10 sm:py-20 lg:px-0 lg:py-[50px]">
-        <div className="mx-auto max-w-[1235px]">
-          <p className="font-mono text-[11px] uppercase tracking-[.18em] text-[#0f5e9d]">Manufacturing capability</p>
-          <h2 className="mt-5 max-w-[700px] text-[33px] font-black uppercase leading-[.9] tracking-[-.075em] sm:text-[clamp(2.7rem,5vw,4.5rem)]">One standard,<br />across continents</h2>
-        </div>
-      </section>
+      <ManufacturingCapabilities />
+
+      <EsdCatalog />
+
+      <ProductionCapacity />
+
+      <EquipmentProcess />
+
+      <ManufacturingProcess />
+
+      <QualityAssurance />
+
+      <CertificationsCompliance />
+
+      <EngineeringSupport />
+
+      <ResponsibilitySection />
+
+      <GlobalSupplyNetwork />
+
+      <ManufacturingCta />
 
       <SiteFooter />
     </>
