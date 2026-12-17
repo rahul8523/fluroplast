@@ -21,7 +21,7 @@ export function ProductionCapacity() {
               <span className="h-[3px] w-7 bg-[#0f6cad]" />
               <span>Production capacity</span>
             </div>
-            <h2 id="production-capacity-title" className="mt-6 max-w-[620px] text-[33px] font-black uppercase leading-[.9] tracking-[-.075em] lg:text-[2.8rem]">
+            <h2 id="production-capacity-title" className="mt-6 max-w-[620px] text-[33px] font-black uppercase leading-[.9] tracking-normal lg:text-[2.2rem]">
               Capacity by material &amp;
               <br />
               plant.

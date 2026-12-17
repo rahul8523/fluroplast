@@ -28,7 +28,7 @@ export function QualityAssurance() {
               <span className="h-[3px] w-7 bg-[#0f6cad]" />
               <span>Quality assurance</span>
             </div>
-            <h2 id="quality-assurance-title" className="mt-6 max-w-[700px] text-[33px] font-black uppercase leading-[.9] tracking-[-.075em] lg:text-[2.8rem]">
+            <h2 id="quality-assurance-title" className="mt-6 max-w-[700px] text-[33px] font-black uppercase leading-[.9] tracking-normal lg:text-[2.2rem]">
               Proof before dispatch.
             </h2>
           </div>
@@ -52,7 +52,7 @@ export function QualityAssurance() {
 
           <div className="border-l-[3px] border-[#187ac4] pl-5 sm:pl-7 lg:mt-0 lg:pl-7">
             <ShieldCheckIcon className="h-11 w-11 text-[#0d6bc5]" strokeWidth={2.1} aria-hidden="true" />
-            <h3 className="mt-7 max-w-[470px] text-[27px] font-black uppercase leading-[.92] tracking-[-.06em] lg:text-[2.2rem]">One quality commitment.</h3>
+            <h3 className="mt-7 max-w-[470px] text-[27px] font-black uppercase leading-[.92] tracking-normal lg:text-[2.2rem]">One quality commitment.</h3>
             <ul className="mt-7 space-y-4 text-[14px] leading-[1.35] text-[#3f4b57] sm:text-[15px]">
               {commitments.map((commitment) => (
                 <li key={commitment} className="flex gap-3">

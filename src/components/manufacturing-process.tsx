@@ -20,7 +20,7 @@ export function ManufacturingProcess() {
               <span className="h-[3px] w-7 bg-[#55b9e4]" />
               <span>How we make it</span>
             </div>
-            <h2 id="manufacturing-process-title" className="mt-6 max-w-[700px] text-[33px] font-black uppercase leading-[.9] tracking-[-.075em] text-white lg:text-[2.8rem]">
+            <h2 id="manufacturing-process-title" className="mt-6 max-w-[700px] text-[33px] font-black uppercase leading-[.9] tracking-normal text-white lg:text-[2.2rem]">
               Controlled at every step.
             </h2>
           </div>
@@ -33,7 +33,7 @@ export function ManufacturingProcess() {
           {processSteps.map(([number, title, description, note]) => (
             <article key={number} className="min-h-[165px] border-t border-white/20 pt-6">
               <p className="font-mono text-[12px] text-[#55b9e4]">{number}</p>
-              <h3 className="mt-5 text-[17px] font-black uppercase leading-[1.05] tracking-[-.04em] text-white sm:text-[18px]">{title}</h3>
+              <h3 className="mt-5 text-[17px] font-black uppercase leading-[1.05] tracking-normal text-white sm:text-[18px]">{title}</h3>
               <p className="mt-5 max-w-[390px] text-[14px] leading-[1.5] text-white/65 sm:text-[15px]">{description}</p>
               {note ? <p className="mt-3 font-mono text-[11px] text-[#55b9e4]">{note}</p> : null}
             </article>

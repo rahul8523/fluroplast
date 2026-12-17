@@ -80,7 +80,7 @@ export function EquipmentProcess() {
               <span className="h-[3px] w-7 bg-[#0f6cad]" />
               <span>Plant &amp; machinery</span>
             </div>
-            <h2 id="equipment-process-title" className="mt-6 max-w-[620px] text-[33px] font-black uppercase leading-[.9] tracking-[-.075em] lg:text-[2.8rem]">
+            <h2 id="equipment-process-title" className="mt-6 max-w-[620px] text-[33px] font-black uppercase leading-[.9] tracking-normal lg:text-[2.2rem]">
               Equipment &amp; process
               <br />
               capability.
@@ -95,7 +95,7 @@ export function EquipmentProcess() {
           {equipmentGroups.map((group) => (
             <article key={group.number} className="flex min-h-[320px] flex-col border border-[#d8e0e7] bg-white p-6 sm:p-7">
               <p className="font-mono text-[10px] font-medium uppercase tracking-[.12em] text-[#0f6cad] sm:text-[11px]">{group.number} / {group.label}</p>
-              <h3 className="mt-6 text-[18px] font-black uppercase leading-none tracking-[-.045em] sm:text-[19px]">{group.title}</h3>
+              <h3 className="mt-6 text-[18px] font-black uppercase leading-none tracking-normal sm:text-[19px]">{group.title}</h3>
               <dl className="mt-7 text-[12px] leading-[1.25] text-[#74818d] sm:text-[13px]">
                 {group.rows.map(([label, value]) => (
                   <div key={label} className="grid grid-cols-[1fr_auto] gap-4 border-b border-[#dfe4e8] py-3 last:border-b-0">

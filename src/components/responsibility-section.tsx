@@ -41,7 +41,7 @@ export function ResponsibilitySection() {
               <span className="h-[3px] w-7 bg-[#0f6cad]" />
               <span>Responsibility</span>
             </div>
-            <h2 id="responsibility-title" className="mt-6 max-w-[760px] text-[33px] font-black uppercase leading-[.9] tracking-[-.075em] lg:text-[2.8rem]">
+            <h2 id="responsibility-title" className="mt-6 max-w-[760px] text-[33px] font-black uppercase leading-[.9] tracking-normal lg:text-[2.2rem]">
               People. Process. Planet.
             </h2>
           </div>
@@ -53,7 +53,7 @@ export function ResponsibilitySection() {
         <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:mt-11 lg:grid-cols-3 lg:gap-8">
           {responsibilityAreas.map((area) => (
             <article key={area.title} className="border-t border-[#d8e0e7] pt-6 sm:pt-7">
-              <h3 className="text-[19px] font-black uppercase leading-[1.05] tracking-[-.045em] sm:text-[20px]">{area.title}</h3>
+              <h3 className="text-[19px] font-black uppercase leading-[1.05] tracking-normal sm:text-[20px]">{area.title}</h3>
               <p className="mt-6 text-[14px] leading-[1.5] text-[#64717c] sm:text-[15px]">{area.description}</p>
               <ul className="mt-6 space-y-4 text-[14px] leading-[1.35] text-[#3f4b57] sm:text-[15px]">
                 {area.items.map((item) => (

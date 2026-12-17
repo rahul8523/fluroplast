@@ -77,7 +77,7 @@ export function ManufacturingCapabilities() {
               <span className="h-[3px] w-7 bg-[#0f6cad]" />
               <span>What we manufacture</span>
             </div>
-            <h2 id="manufacturing-capabilities-title" className="mt-6 max-w-[620px] text-[33px] font-black uppercase leading-[.9] tracking-[-.075em] lg:text-[2.8rem]">
+            <h2 id="manufacturing-capabilities-title" className="mt-6 max-w-[620px] text-[33px] font-black uppercase leading-[.9] tracking-normal lg:text-[2.2rem]">
               From material to finished
               <br />
               component.
@@ -93,7 +93,7 @@ export function ManufacturingCapabilities() {
             <article key={capability.title} className="flex min-h-[500px] flex-col border border-[#d8e0e7] bg-white p-6 sm:p-7 lg:p-8">
               <div className="text-[#0d6bc5]"><CapabilityIcon type={capability.icon} /></div>
               <p className="mt-7 font-mono text-[10px] font-medium uppercase tracking-[.13em] text-[#0f6cad] sm:text-[11px]">{capability.eyebrow}</p>
-              <h3 className="mt-5 max-w-[300px] text-[23px] font-black uppercase leading-[.98] tracking-[-.055em] sm:text-[25px]">{capability.title}</h3>
+              <h3 className="mt-5 max-w-[300px] text-[23px] font-black uppercase leading-[.98] tracking-normal sm:text-[25px]">{capability.title}</h3>
               <ul className="mt-8 space-y-4 text-[15px] leading-[1.25] text-[#3f4b57] sm:text-[16px]">
                 {capability.items.map((item) => (
                   <li key={item} className="flex gap-3">
@@ -112,7 +112,7 @@ export function ManufacturingCapabilities() {
         <div className="mt-10 flex flex-col gap-5 border-y border-[#d8e0e7] py-7 sm:flex-row sm:items-center sm:gap-6 sm:py-8 lg:mt-11">
           <GlobeAsiaAustraliaIcon className="h-12 w-12 shrink-0 text-[#0d6bc5]" strokeWidth={2.2} aria-hidden="true" />
           <div>
-            <h3 className="text-[19px] font-black uppercase leading-none tracking-[-.045em] sm:text-[21px]">Diversified multi-country supply</h3>
+            <h3 className="text-[19px] font-black uppercase leading-none tracking-normal sm:text-[21px]">Diversified multi-country supply</h3>
             <p className="mt-3 max-w-[1080px] text-[14px] leading-[1.35] text-[#64717c] sm:text-[16px]">
               Manufacturing in India and Vietnam, plus a China distribution hub &mdash; export-ready documentation, consistent quality and long-term supply programmes.
             </p>

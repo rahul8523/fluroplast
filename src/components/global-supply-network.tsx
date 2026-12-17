@@ -42,7 +42,7 @@ export function GlobalSupplyNetwork() {
               <span className="h-[3px] w-7 bg-[#0f6cad]" />
               <span>Global supply network</span>
             </div>
-            <h2 id="global-supply-title" className="mt-6 max-w-[760px] text-[33px] font-black uppercase leading-[.9] tracking-[-.075em] lg:text-[2.8rem]">Two plants. Global reach.</h2>
+            <h2 id="global-supply-title" className="mt-6 max-w-[760px] text-[33px] font-black uppercase leading-[.9] tracking-normal lg:text-[2.2rem]">Two plants. Global reach.</h2>
           </div>
           <p className="max-w-[620px] text-[15px] leading-[1.45] tracking-[-.025em] text-[#64717c] sm:text-[17px]">
             Regional supply points bring shorter lead times, country-of-origin flexibility and dual-plant supply continuity.
@@ -53,7 +53,7 @@ export function GlobalSupplyNetwork() {
           {plants.map((plant) => (
             <article key={plant.name} className="border border-[#d8e0e7] bg-white p-6 sm:p-7 lg:p-8">
               <GlobeAsiaAustraliaIcon className="h-10 w-10 text-[#0d6bc5]" strokeWidth={2.1} aria-hidden="true" />
-              <h3 className="mt-7 text-[20px] font-black uppercase leading-none tracking-[-.045em] sm:text-[21px]">{plant.name}</h3>
+              <h3 className="mt-7 text-[20px] font-black uppercase leading-none tracking-normal sm:text-[21px]">{plant.name}</h3>
               <p className="mt-3 text-[13px] text-[#718090] sm:text-[14px]">{plant.subtitle}</p>
               <div className="mt-7 space-y-6">
                 {plant.regions.map(([name, countries]) => (
@@ -71,7 +71,7 @@ export function GlobalSupplyNetwork() {
         <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:mt-11 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-9">
           {advantages.map(([title, description]) => (
             <article key={title}>
-              <h3 className="text-[15px] font-black uppercase leading-[1.05] tracking-[-.035em] sm:text-[16px]">{title}</h3>
+              <h3 className="text-[15px] font-black uppercase leading-[1.05] tracking-normal sm:text-[16px]">{title}</h3>
               <p className="mt-5 text-[13px] leading-[1.5] text-[#64717c] sm:text-[14px]">{description}</p>
             </article>
           ))}

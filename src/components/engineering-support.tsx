@@ -8,7 +8,7 @@ export function EngineeringSupport() {
               <span className="h-[3px] w-7 bg-[#0f6cad]" />
               <span>Engineering support</span>
             </div>
-            <h2 id="engineering-support-title" className="mt-6 max-w-[700px] text-[33px] font-black uppercase leading-[.9] tracking-[-.075em] lg:text-[2.8rem]">
+            <h2 id="engineering-support-title" className="mt-6 max-w-[700px] text-[33px] font-black uppercase leading-[.9] tracking-normal lg:text-[2.2rem]">
               Specify with confidence.
             </h2>
           </div>
@@ -20,11 +20,11 @@ export function EngineeringSupport() {
         <div className="mt-10 flex flex-col gap-8 border-y border-[#d8e0e7] py-7 sm:mt-11 sm:flex-row sm:items-center sm:justify-between sm:gap-10 sm:py-8">
           <div className="flex items-start gap-12 sm:gap-16">
             <div>
-              <p className="text-[30px] font-medium leading-none tracking-[-.06em] text-[#075fa8] sm:text-[34px]">14</p>
+              <p className="text-[30px] font-medium leading-none tracking-normal text-[#075fa8] sm:text-[34px]">14</p>
               <p className="mt-3 text-[12px] text-[#718090] sm:text-[13px]">Interactive tools</p>
             </div>
             <div>
-              <p className="text-[30px] font-medium leading-none tracking-[-.06em] text-[#075fa8] sm:text-[34px]">500+</p>
+              <p className="text-[30px] font-medium leading-none tracking-normal text-[#075fa8] sm:text-[34px]">500+</p>
               <p className="mt-3 text-[12px] text-[#718090] sm:text-[13px]">Chemicals</p>
             </div>
           </div>

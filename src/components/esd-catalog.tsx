@@ -98,7 +98,7 @@ export function EsdCatalog() {
               <span className="h-[3px] w-7 bg-[#0f6cad]" />
               <span>ESD / antistatic product line</span>
             </div>
-            <h2 id="esd-catalog-title" className="mt-6 max-w-[620px] text-[33px] font-black uppercase leading-[.9] tracking-[-.075em] lg:text-[2.8rem]">
+            <h2 id="esd-catalog-title" className="mt-6 max-w-[620px] text-[33px] font-black uppercase leading-[.9] tracking-normal lg:text-[2.2rem]">
               The complete ESD
               <br />
               catalogue.
@@ -139,7 +139,7 @@ export function EsdCatalog() {
           {esdProducts.map((product) => (
             <article key={product.name} className="flex min-h-[318px] flex-col border border-[#d8e0e7] bg-white p-4 sm:p-5">
               <div className="flex items-center justify-between gap-4 border-b border-[#d8e0e7] pb-4">
-                <h3 className="text-[18px] font-black uppercase leading-none tracking-[-.045em] sm:text-[19px]">{product.name}</h3>
+                <h3 className="text-[18px] font-black uppercase leading-none tracking-normal sm:text-[19px]">{product.name}</h3>
                 <span className="whitespace-nowrap font-mono text-[9px] font-medium text-[#187ac4]">{product.resistance}</span>
               </div>
               <dl className="text-[11px] text-[#697683]">

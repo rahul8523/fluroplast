@@ -58,10 +58,10 @@ export default function ManufacturingPage() {
                 <span className="h-px w-7 bg-[#4cb7d4]" />
                 India &amp; Vietnam · integrated manufacturing
               </p>
-              <h1 className="mt-7 text-[clamp(3rem,7vw,6.2rem)] font-black uppercase leading-[.86] tracking-[-.075em]">
+              <h1 className="mt-7 text-[clamp(3rem,7vw,6.2rem)] font-black uppercase leading-[.86] tracking-normal">
                 Manufacturing
               </h1>
-              <h2 className="mt-5 max-w-[570px] text-[clamp(2rem,4.6vw,4rem)] font-medium uppercase leading-[.9] tracking-[-.065em] text-white/90">
+              <h2 className="mt-5 max-w-[570px] text-[clamp(2rem,4.6vw,4rem)] font-medium uppercase leading-[.9] tracking-normal text-white/90">
                 Two plants.<br />One standard.
               </h2>
               <p className="mt-8 max-w-[650px] text-[15px] leading-[1.55] text-white/70 sm:text-base">
@@ -81,7 +81,7 @@ export default function ManufacturingPage() {
           <div id="plants" className="mt-16 grid border-t border-white/20 pt-6 sm:grid-cols-2 sm:gap-y-8 sm:pt-7 lg:grid-cols-4 lg:gap-0">
             {stats.map(([value, label, detail], index) => (
               <div key={label} className={`min-w-0 ${index > 0 ? "mt-6 border-t border-white/15 pt-6 sm:mt-0 sm:border-l sm:border-t-0 sm:pl-6 lg:ml-7 lg:pl-7" : ""}`}>
-                <p className="text-[2rem] font-medium leading-none tracking-[-.05em] sm:text-[2.35rem]">{value}</p>
+                <p className="text-[2rem] font-medium leading-none tracking-normal sm:text-[2.35rem]">{value}</p>
                 <p className="mt-3 font-mono text-[10px] uppercase tracking-[.16em] text-white/65">{label}</p>
                 <p className="mt-2 text-[12px] text-[#40a8c8]">{detail}</p>
               </div>
@@ -128,7 +128,7 @@ export default function ManufacturingPage() {
           </div>
 
           <div className="mt-6 grid gap-8 border-b border-[#dfe4e8] pb-10 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-24 lg:pb-11">
-            <h2 className="max-w-[500px] text-[33px] font-black uppercase leading-[.9] tracking-[-.075em] lg:text-[2.8rem]">
+            <h2 className="max-w-[500px] text-[33px] font-black uppercase leading-[.9] tracking-normal lg:text-[2.2rem]">
               Built for scale.<br />
               Engineered for<br />
               consistency.
@@ -146,8 +146,8 @@ export default function ManufacturingPage() {
               ["24h", "Quote turnaround", "Technical & commercial response"],
             ].map(([value, label, detail]) => (
               <div key={label} className="min-w-0 px-4 py-8 first:pl-0 even:pr-0 sm:px-5 sm:py-8 sm:first:pl-0 sm:even:pr-5 lg:px-7 lg:py-9 lg:first:pl-0 lg:last:pr-0">
-                <p className="text-[2.15rem] font-medium leading-none tracking-[-.06em] text-[#075fa8] sm:text-[2.45rem] lg:text-[2.7rem]">{value}</p>
-                <p className="mt-5 text-[14px] font-medium tracking-[-.02em] text-[#202a32] sm:text-[15px]">{label}</p>
+                <p className="text-[2.15rem] font-medium leading-none tracking-normal text-[#075fa8] sm:text-[2.45rem] lg:text-[2.7rem]">{value}</p>
+                <p className="mt-5 text-[14px] font-medium tracking-normal text-[#202a32] sm:text-[15px]">{label}</p>
                 <p className="mt-1 text-[11px] leading-tight text-[#7b858d] sm:text-[12px]">{detail}</p>
               </div>
             ))}
@@ -164,7 +164,7 @@ export default function ManufacturingPage() {
                 <span className="h-px w-7 bg-[#0f6cad]" />
                 <span>India manufacturing HQ</span>
               </div>
-              <h2 className="mt-6 max-w-[580px] text-[33px] font-black uppercase leading-[.9] tracking-[-.075em] sm:text-[clamp(2.8rem,4.7vw,4.2rem)] lg:text-[2.8rem]">
+              <h2 className="mt-6 max-w-[580px] text-[33px] font-black uppercase leading-[.9] tracking-normal sm:text-[clamp(2.8rem,4.7vw,4.2rem)] lg:text-[2.2rem]">
                 The engine of our global supply.
               </h2>
             </div>
@@ -238,7 +238,7 @@ export default function ManufacturingPage() {
                 <span className="h-px w-7 bg-[#0f6cad]" />
                 <span>02 / Vietnam manufacturing hub</span>
               </div>
-              <h2 className="mt-6 max-w-[570px] text-[33px] font-black uppercase leading-[.9] tracking-[-.075em] sm:text-[clamp(2.8rem,4.7vw,4.2rem)] lg:text-[2.8rem]">
+              <h2 className="mt-6 max-w-[570px] text-[33px] font-black uppercase leading-[.9] tracking-normal sm:text-[clamp(2.8rem,4.7vw,4.2rem)] lg:text-[2.2rem]">
                 Asia-Pacific at your doorstep.
               </h2>
             </div>

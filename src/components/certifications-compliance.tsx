@@ -19,7 +19,7 @@ export function CertificationsCompliance() {
               <span className="h-[3px] w-7 bg-[#0f6cad]" />
               <span>Quality &amp; compliance</span>
             </div>
-            <h2 id="certifications-title" className="mt-6 max-w-[700px] text-[33px] font-black uppercase leading-[.9] tracking-[-.075em] lg:text-[2.8rem]">
+            <h2 id="certifications-title" className="mt-6 max-w-[700px] text-[33px] font-black uppercase leading-[.9] tracking-normal lg:text-[2.2rem]">
               Certified. Documented.
               <br />
               Traceable.
@@ -34,7 +34,7 @@ export function CertificationsCompliance() {
           {certifications.map(([title, description]) => (
             <article key={title} className="min-h-[202px] border border-[#d8e0e7] bg-white p-6 sm:p-7">
               <ShieldCheckIcon className="h-9 w-9 text-[#0d6bc5]" strokeWidth={2.1} aria-hidden="true" />
-              <h3 className="mt-6 text-[18px] font-black uppercase leading-none tracking-[-.04em] sm:text-[19px]">{title}</h3>
+              <h3 className="mt-6 text-[18px] font-black uppercase leading-none tracking-normal sm:text-[19px]">{title}</h3>
               <p className="mt-5 text-[14px] leading-[1.45] text-[#64717c] sm:text-[15px]">{description}</p>
             </article>
           ))}
