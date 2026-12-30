@@ -1,19 +1,8 @@
-import Image from "next/image";
+"use client";
 
-const productLinks = [
-  "Products",
-  "Materials",
-  "Semi-Finished",
-  "Finished Components",
-  "Technical Centre",
-];
-const companyLinks = [
-  "Company",
-  "Manufacturing",
-  "Industries",
-  "About Us",
-  "Contact",
-];
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { fallbackSiteLayout, fetchSiteLayout, type FooterLink, type SiteLayout } from "@/lib/site-layout";
 
 type SocialName = "facebook" | "instagram" | "linkedin" | "x" | "youtube";
 type Country = "india" | "vietnam";
@@ -71,10 +60,10 @@ function ContactIcon({ name }: { name: ContactIconName }) {
   return <svg viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 shrink-0 text-white/55" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
 }
 
-function SocialIcon({ label, name }: { label: string; name: SocialName }) {
+function SocialIcon({ label, name, href }: { label: string; name: SocialName; href: string }) {
   return (
     <a
-      href="#social"
+      href={href}
       aria-label={label}
       className="flex h-6 w-6 items-center justify-center rounded-full bg-[#eef4f5] text-[11px] font-bold text-[#111] transition hover:bg-cyan hover:text-white"
     >
@@ -144,17 +133,25 @@ function SocialGlyph({ name }: { name: SocialName }) {
 }
 
 export function SiteFooter() {
+  const [footer, setFooter] = useState<SiteLayout["footer"]>(fallbackSiteLayout.footer);
+
+  useEffect(() => {
+    let active = true;
+    fetchSiteLayout().then((layout) => { if (active) setFooter(layout.footer); }).catch(() => undefined);
+    return () => { active = false; };
+  }, []);
+
   return (
     <>
       <footer className="bg-[#111] text-[#eef2f3]">
-      <div className="mx-auto max-w-[1155px] px-5 pt-14 sm:px-10 sm:py-16 lg:px-0">
+      <div className="mx-auto max-w-[1235px] px-5 pt-14 sm:px-10 sm:py-16 lg:px-0">
         <div className="grid gap-7 md:grid-cols-[.8fr_1.2fr] md:items-center md:gap-16">
           <div>
             <h2 className="text-xl font-medium tracking-[-.04em] sm:text-2xl">
-              Industry updates &amp; new material grades
+              {footer.newsletterHeading}
             </h2>
             <p className="mt-1 text-sm text-white/75 sm:text-base">
-              Occasional technical updates &mdash; no spam.
+              {footer.newsletterSubheading}
             </p>
           </div>
           <form className="flex w-full" action="#" method="get">
@@ -178,17 +175,15 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-14 border-t border-white/20 pt-10 text-left sm:mt-16 sm:pt-11 sm:text-center">
-          <Image
-            src="/logo/logo.png"
+          <img
+            src={footer.logoUrl}
             alt="Fluoroplast Solutions"
-            width={315}
-            height={76}
+            width="315"
+            height="76"
             className="mx-0 h-auto w-[245px] sm:mx-auto sm:w-[305px]"
           />
             <p className="mx-0 mt-10 text-[14px] font-normal leading-relaxed text-white/85 sm:mx-auto">
-            Advanced fluoropolymer solutions engineered for reliability,
-            precision, and long-term industrial use &mdash; manufactured in
-            India &amp; Vietnam.
+              {footer.description}
           </p>
         </div>
 
@@ -196,40 +191,39 @@ export function SiteFooter() {
           <div className="space-y-2">
             <p className="flex items-center gap-1.5">
               <CountryFlag country="india" />
-              Fluoroplast Solutions Pvt. Ltd.
+              {footer.companyName}
             </p>
-            <p className="flex max-w-[270px] gap-2 pt-1 leading-relaxed"><ContactIcon name="location" /><span>(Unit 3), Plot No &ndash; D56, Phase 6, Udyog Vihar, Sector 37, Gurugram &ndash; 122001</span></p>
-            <p className="flex items-center gap-2"><CountryFlag country="vietnam" /><span>Hanoi, Vietnam</span></p>
-            <a className="flex items-center gap-2 transition hover:text-cyan" href="mailto:narayan@fluoroplast.in"><ContactIcon name="email" /><span>narayan@fluoroplast.in</span></a>
-            <a className="flex items-center gap-2 transition hover:text-cyan" href="mailto:info@fluoroplastsolutions.in"><ContactIcon name="email" /><span>info@fluoroplastsolutions.in</span></a>
-            <a className="flex items-center gap-2 transition hover:text-cyan" href="https://wa.me/919953289335" target="_blank" rel="noreferrer"><ContactIcon name="phone" /><span>+91 9953289335</span></a>
+            <p className="flex max-w-[270px] gap-2 pt-1 leading-relaxed"><ContactIcon name="location" /><span>{footer.address}</span></p>
+            <p className="flex items-center gap-2"><CountryFlag country="vietnam" /><span>{footer.vietnamAddress}</span></p>
+            <a className="flex items-center gap-2 transition hover:text-cyan" href={`mailto:${footer.emailPrimary}`}><ContactIcon name="email" /><span>{footer.emailPrimary}</span></a>
+            <a className="flex items-center gap-2 transition hover:text-cyan" href={`mailto:${footer.emailSecondary}`}><ContactIcon name="email" /><span>{footer.emailSecondary}</span></a>
+            <a className="flex items-center gap-2 transition hover:text-cyan" href={footer.whatsappUrl} target="_blank" rel="noreferrer"><ContactIcon name="phone" /><span>{footer.phone}</span></a>
           </div>
-          <FooterLinks links={productLinks} />
-          <FooterLinks links={companyLinks} />
+          {footer.sections.map((section) => <FooterLinks key={section.id ?? section.title} links={section.links} />)}
           <div className="space-y-2">
             <p className="text-white font-normal text-base">Official Info</p>
-            <p className="flex max-w-[250px] gap-2 leading-relaxed"><ContactIcon name="location" /><span>Fluoroplast Solutions Pvt. Ltd., (Unit 3), Plot No &ndash; D56, Phase 6, Udyog Vihar, Sector 37, Gurugram &ndash; 122001</span></p>
-            <a className="flex items-center gap-2 transition hover:text-cyan" href="mailto:narayan@fluoroplast.in"><ContactIcon name="email" /><span>narayan@fluoroplast.in</span></a>
-            <a className="flex items-center gap-2 transition hover:text-cyan" href="mailto:info@fluoroplastsolutions.in"><ContactIcon name="email" /><span>info@fluoroplastsolutions.in</span></a>
-            <a className="flex items-center gap-2 transition hover:text-cyan" href="https://wa.me/919953289335" target="_blank" rel="noreferrer"><ContactIcon name="phone" /><span>+91 9953289335</span></a>
-            <p className="flex items-center gap-2"><ContactIcon name="clock" /><span>Mon&ndash;Sat &middot; 9:30 AM &ndash; 6:30 PM IST</span></p>
+            <p className="flex max-w-[250px] gap-2 leading-relaxed"><ContactIcon name="location" /><span>{footer.companyName}, {footer.address}</span></p>
+            <a className="flex items-center gap-2 transition hover:text-cyan" href={`mailto:${footer.emailPrimary}`}><ContactIcon name="email" /><span>{footer.emailPrimary}</span></a>
+            <a className="flex items-center gap-2 transition hover:text-cyan" href={`mailto:${footer.emailSecondary}`}><ContactIcon name="email" /><span>{footer.emailSecondary}</span></a>
+            <a className="flex items-center gap-2 transition hover:text-cyan" href={footer.whatsappUrl} target="_blank" rel="noreferrer"><ContactIcon name="phone" /><span>{footer.phone}</span></a>
+            <p className="flex items-center gap-2"><ContactIcon name="clock" /><span>{footer.businessHours}</span></p>
           </div>
         </div>
 
         <div className="mt-11 flex flex-col gap-6 border-t border-white/20 pt-8 text-sm text-white/90 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Fluoroplast Solutions Pvt. Ltd. All Rights Reserved</p>
+          <p>{footer.copyright}</p>
           <div className="flex items-center gap-3" aria-label="Social links">
-            <SocialIcon label="Facebook" name="facebook" />
-            <SocialIcon label="Instagram" name="instagram" />
-            <SocialIcon label="LinkedIn" name="linkedin" />
-            <SocialIcon label="X" name="x" />
-            <SocialIcon label="YouTube" name="youtube" />
+            <SocialIcon label="Facebook" name="facebook" href={footer.social.facebook || "#social"} />
+            <SocialIcon label="Instagram" name="instagram" href={footer.social.instagram || "#social"} />
+            <SocialIcon label="LinkedIn" name="linkedin" href={footer.social.linkedin || "#social"} />
+            <SocialIcon label="X" name="x" href={footer.social.x || "#social"} />
+            <SocialIcon label="YouTube" name="youtube" href={footer.social.youtube || "#social"} />
           </div>
         </div>
       </div>
       </footer>
       <a
-        href="https://wa.me/919953289335"
+        href={footer.whatsappUrl}
         target="_blank"
         rel="noreferrer"
         aria-label="Chat with Fluoroplast Solutions on WhatsApp"
@@ -241,20 +235,22 @@ export function SiteFooter() {
   );
 }
 
-function FooterLinks({ links }: { links: string[] }) {
+function FooterLinks({ links }: { links: FooterLink[] }) {
   return (
     <div className="space-y-2">
       {links.map((link, index) => (
         <a
-          key={link}
-          href={link === "Manufacturing" ? "/manufacturing" : link === "Technical Centre" ? "/technical-centre" : `#${link.toLowerCase().replaceAll(" ", "-")}`}
+          key={link.id ?? link.label}
+          href={link.url}
+          target={link.openNewTab ? "_blank" : undefined}
+          rel={link.openNewTab ? "noreferrer" : undefined}
           className={
             index === 0
               ? "block text-white text-base font-normal"
               : "block transition hover:text-cyan"
           }
         >
-          {link}
+          {link.label}
         </a>
       ))}
     </div>
