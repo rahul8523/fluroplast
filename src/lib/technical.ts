@@ -25,7 +25,7 @@ export const fallbackTechnical: TechnicalSectionData = {
   ].map(([title, description, icon, tone], sort_order) => ({ title, description, icon: icon as TechnicalItem["icon"], tone: tone as TechnicalItem["tone"], sort_order, is_active: true })),
 };
 
-const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
+const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || (process.env.NODE_ENV === "production" ? "https://fluroplast.mockup4clients.com/api" : "http://127.0.0.1:8000/api");
 
 export async function fetchTechnical(): Promise<TechnicalSectionData | null> {
   const response = await fetch(`${apiBaseUrl}/public/technical`, { cache: "no-store" });

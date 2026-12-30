@@ -15,7 +15,7 @@ export const fallbackHomepageSections: HomepageSection[] = [
   ...["product-range", "experience", "about", "industries", "facility", "group", "technical", "global-presence", "clients", "contact"].map((key, index) => ({ key, name: key, sort_order: index + 2, is_active: true })),
 ];
 
-const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
+const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || (process.env.NODE_ENV === "production" ? "https://fluroplast.mockup4clients.com/api" : "http://127.0.0.1:8000/api");
 
 export async function fetchHomepageSections(): Promise<HomepageSection[]> {
   const response = await fetch(`${apiBaseUrl}/public/homepage`, { cache: "no-store" });

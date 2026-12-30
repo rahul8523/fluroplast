@@ -68,7 +68,7 @@ export const fallbackSiteLayout: SiteLayout = {
   },
 };
 
-const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
+const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || (process.env.NODE_ENV === "production" ? "https://fluroplast.mockup4clients.com/api" : "http://127.0.0.1:8000/api");
 
 export async function fetchSiteLayout(): Promise<SiteLayout> {
   const response = await fetch(`${apiBaseUrl}/public/site-layout`, { cache: "no-store" });

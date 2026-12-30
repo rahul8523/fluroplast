@@ -6,5 +6,5 @@ export const fallbackClientTrust: ClientTrustData = {
   logos: [["PTFE-MART", "/images/clients/ptfe-mart.svg"], ["PTFEON", "/images/clients/ptfeon.svg"], ["Fluon PFA", "/images/clients/fluon-pfa.svg"], ["PTFEON", "/images/clients/ptfeon.svg"], ["Fluon PFA", "/images/clients/fluon-pfa.svg"], ["PTFE-MART", "/images/clients/ptfe-mart.svg"], ["Fluon PFA", "/images/clients/fluon-pfa.svg"], ["PTFE-MART", "/images/clients/ptfe-mart.svg"], ["PTFEON", "/images/clients/ptfeon.svg"]].map(([name, image], sort_order) => ({ name, image, sort_order, is_active: true })),
 };
 
-const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
+const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || (process.env.NODE_ENV === "production" ? "https://fluroplast.mockup4clients.com/api" : "http://127.0.0.1:8000/api");
 export async function fetchClientTrust(): Promise<ClientTrustData | null> { const response = await fetch(`${apiBaseUrl}/public/client-trust`, { cache: "no-store" }); if (!response.ok) throw new Error("Unable to load clients & trust"); const payload = await response.json(); return payload.data as ClientTrustData | null; }

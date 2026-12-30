@@ -28,7 +28,7 @@ export const fallbackHeroSlide: HeroSlide = {
   years_value: "35", years_label: "Years of practice", plants_value: "02", plants_label: "Manufacturing plants", countries_value: "24", countries_label: "Countries served",
 };
 
-const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
+const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || (process.env.NODE_ENV === "production" ? "https://fluroplast.mockup4clients.com/api" : "http://127.0.0.1:8000/api");
 
 export async function fetchHeroSlides(): Promise<HeroSlide[]> {
   const response = await fetch(`${apiBaseUrl}/public/hero-slides`, { cache: "no-store" });

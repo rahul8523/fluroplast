@@ -6,5 +6,5 @@ export const fallbackGlobalPresence: GlobalPresenceData = {
   locations: [["Ahmedabad", "HQ & Plant I"], ["Binh Duong", "Plant II"], ["USA", "North America"], ["Canada", "North America"], ["UAE (Dubai)", "Middle East"], ["Saudi Arabia", "Middle East"], ["Jordan", "Middle East"], ["Qatar", "Middle East"], ["Oman", "Middle East"], ["Germany", "Europe"], ["Italy", "Europe"], ["China", "Asia"], ["South Korea", "Asia"], ["Japan", "Asia"], ["Thailand", "Asia"], ["Malaysia", "Asia"], ["Singapore", "Asia"], ["Indonesia", "Asia"]].map(([location, region], sort_order) => ({ location, region, sort_order, is_active: true })),
 };
 
-const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
+const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || (process.env.NODE_ENV === "production" ? "https://fluroplast.mockup4clients.com/api" : "http://127.0.0.1:8000/api");
 export async function fetchGlobalPresence(): Promise<GlobalPresenceData | null> { const response = await fetch(`${apiBaseUrl}/public/global-presence`, { cache: "no-store" }); if (!response.ok) throw new Error("Unable to load global presence"); const payload = await response.json(); return payload.data as GlobalPresenceData | null; }
